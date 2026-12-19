@@ -91,6 +91,16 @@ class MenuSeeder extends Seeder
                     ['name' => 'Mega Feast', 'price' => 2299, 'image' => '🍽️',
                         'description' => '1 twelve-inch pan pizza + 4 pcs cheese bread + 1 litre drink',
                         'variants' => [['Regular', 2299], ['With Extreme Pizza', 2799]]],
+
+                    // The coffee in these is the customer's pick at one price,
+                    // so there is nothing to choose in the till: the cashier
+                    // notes which coffee on the line for the kitchen.
+                    ['name' => 'Molten Lava + Latte', 'price' => 1250, 'image' => '🍫',
+                        'description' => '1 molten lava + 1 latte'],
+                    ['name' => 'Coffee + Three Milk Cake', 'price' => 950, 'image' => '☕',
+                        'description' => 'Any coffee + 1 three milk cake'],
+                    ['name' => 'Pancakes + 2 Coffees', 'price' => 1597, 'image' => '🥞',
+                        'description' => '1 pancakes + any 2 coffees'],
                 ],
             ],
             [
