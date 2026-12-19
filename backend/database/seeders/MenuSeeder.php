@@ -278,10 +278,56 @@ class MenuSeeder extends Seeder
                 ],
             ],
             [
-                'category' => ['name' => 'Desserts', 'icon' => '🍰', 'sort_order' => 15],
+                // The printed card lists Vanilla, Hazelnut and Caramel Latte
+                // under both Hot and Cold at the same price. Products are keyed
+                // by name, so the cold ones carry the "Iced" the rest of this
+                // section already uses — otherwise each pair would be one row
+                // fighting over which category it belongs to.
+                'category' => ['name' => 'Hot Coffee', 'icon' => '☕', 'sort_order' => 15],
                 'products' => [
+                    ['name' => 'Espresso (Single Shot)', 'price' => 149, 'image' => '☕'],
+                    ['name' => 'Espresso (Double Shot)', 'price' => 249, 'image' => '☕'],
+                    ['name' => 'Hot Americano', 'price' => 299, 'image' => '☕'],
+                    ['name' => 'Café Latte', 'price' => 649, 'image' => '☕'],
+                    ['name' => 'Cappuccino', 'price' => 699, 'image' => '☕'],
+                    ['name' => 'Vanilla Latte', 'price' => 699, 'image' => '☕'],
+                    ['name' => 'Hazelnut Latte', 'price' => 699, 'image' => '☕'],
+                    ['name' => 'Caramel Latte', 'price' => 699, 'image' => '☕'],
+                    ['name' => 'Hot Chocolate', 'price' => 599, 'image' => '🍫'],
+                    ['name' => 'Café Mocha', 'price' => 599, 'image' => '☕'],
+                    ['name' => 'Hot Foam Café Latte', 'price' => 699, 'image' => '☕'],
+                ],
+            ],
+            [
+                'category' => ['name' => 'Cold Coffee', 'icon' => '🧋', 'sort_order' => 16],
+                'products' => [
+                    ['name' => 'Iced Americano', 'price' => 299, 'image' => '🧋'],
+                    ['name' => 'Iced Latte', 'price' => 549, 'image' => '🧋'],
+                    ['name' => 'Spanish Latte', 'price' => 699, 'image' => '🧋'],
+                    ['name' => 'Iced Hazelnut Latte', 'price' => 699, 'image' => '🧋'],
+                    ['name' => 'Iced Caramel Latte', 'price' => 699, 'image' => '🧋'],
+                    ['name' => 'Iced Vanilla Latte', 'price' => 699, 'image' => '🧋'],
+                    ['name' => 'Iced Cold Foam Latte', 'price' => 699, 'image' => '🧋'],
+                ],
+            ],
+            [
+                'category' => ['name' => 'Tea', 'icon' => '🫖', 'sort_order' => 17],
+                'products' => [
+                    ['name' => 'Karak Tea', 'price' => 199, 'image' => '🫖'],
+                    ['name' => 'Doodh Patti', 'price' => 199, 'image' => '🫖'],
+                    ['name' => 'Cardamom Tea', 'price' => 199, 'image' => '🫖'],
+                    ['name' => 'Masala Tea', 'price' => 199, 'image' => '🫖'],
+                    ['name' => 'Black Tea', 'price' => 199, 'image' => '🫖'],
+                    ['name' => 'Green Tea', 'price' => 149, 'image' => '🍵'],
+                ],
+            ],
+            [
+                'category' => ['name' => 'Desserts', 'icon' => '🍰', 'sort_order' => 18],
+                'products' => [
+                    ['name' => 'Pancakes', 'price' => 599, 'image' => '🥞'],
                     ['name' => 'Molten Lava', 'price' => 849, 'image' => '🍫',
                         'description' => 'Served with a scoop of vanilla ice cream'],
+                    ['name' => 'Three Milk Cake', 'price' => 449, 'image' => '🍰'],
                 ],
             ],
         ];
