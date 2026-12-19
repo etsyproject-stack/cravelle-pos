@@ -80,9 +80,18 @@ export default function Settings() {
             <Input label="Tax name" value={form.tax_name || ''} onChange={(e) => set('tax_name', e.target.value)} placeholder="VAT / GST / Sales Tax" />
             <Input label="Tax rate (%)" type="number" min="0" step="0.01" value={form.tax_rate || ''} onChange={(e) => set('tax_rate', e.target.value)} />
           </div>
+          <Select
+            label="Charge the service charge on"
+            value={String(form.service_charge_dine_in_only ?? '1')}
+            onChange={(e) => set('service_charge_dine_in_only', e.target.value)}
+          >
+            <option value="1">Dine-in orders only</option>
+            <option value="0">Every order — dine-in, takeaway and delivery</option>
+          </Select>
           <p className="text-xs text-slate-500">
             The service charge is added to the discounted subtotal, and tax is
-            then charged on both. Set either to 0 to leave it off the bill.
+            then charged on both. Tax applies to every order regardless of this
+            setting. Set either rate to 0 to leave it off the bill.
           </p>
         </div>
       </Card>

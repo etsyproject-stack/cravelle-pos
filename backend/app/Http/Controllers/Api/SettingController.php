@@ -21,6 +21,7 @@ class SettingController extends Controller
         'tax_name',
         'service_charge_rate',
         'service_charge_name',
+        'service_charge_dine_in_only',
         'timezone',
         'receipt_footer',
         'receipt_printer',

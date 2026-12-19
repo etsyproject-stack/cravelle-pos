@@ -50,8 +50,9 @@ export default function POS() {
   const { online, catalog, refreshPending } = useOffline();
   const taxRate = Number(settings.tax_rate || 0);
   const serviceRate = Number(settings.service_charge_rate || 0);
+  const serviceDineInOnly = String(settings.service_charge_dine_in_only ?? '1') === '1';
 
-  const cartApi = useCart(taxRate, serviceRate);
+  const cartApi = useCart(taxRate, serviceRate, serviceDineInOnly);
   const { cart, totals } = cartApi;
 
   const [categoryId, setCategoryId] = useState(null);
@@ -284,7 +285,7 @@ export default function POS() {
             taxName={`${settings.tax_name} (${taxRate}%)`}
             showTax={taxRate > 0}
             serviceName={`${settings.service_charge_name || 'Service Charge'} (${serviceRate}%)`}
-            showService={serviceRate > 0}
+            showService={cartApi.totals.serviceCharge > 0}
             onDiscount={() => setShowDiscount(true)}
             onHold={holdOrder}
             onShowHeld={() => setShowHeld(true)}

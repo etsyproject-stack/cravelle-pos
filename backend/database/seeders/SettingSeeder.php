@@ -21,6 +21,9 @@ class SettingSeeder extends Seeder
             // Charged on the discounted subtotal; GST is then charged on both.
             'service_charge_rate' => '5',
             'service_charge_name' => 'Service Charge',
+            // Service charge pays for table service, so takeaway and delivery
+            // orders go without it by default. Tax is unaffected.
+            'service_charge_dine_in_only' => '1',
             'timezone' => 'Asia/Karachi',
             'receipt_footer' => "Thank you! Taste what you crave.\nFree Home Delivery — 0302 4777730\ncravelle.bar",
             'receipt_printer' => 'Default Printer',

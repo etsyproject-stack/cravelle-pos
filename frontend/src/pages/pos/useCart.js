@@ -82,7 +82,7 @@ function reducer(state, action) {
   }
 }
 
-export function useCart(taxRate, serviceRate) {
+export function useCart(taxRate, serviceRate, serviceDineInOnly = false) {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   const totals = useMemo(() => {
@@ -95,8 +95,12 @@ export function useCart(taxRate, serviceRate) {
     // Mirrors OrderService: service charge on the discounted subtotal, tax on
     // the two together. The server recomputes all of this — this is what the
     // cashier and the customer see before it does.
+    //
+    // Service charge pays for table service, so it follows the order type:
+    // switching a cart to takeaway drops it and the total falls accordingly.
     const net = subtotal - discount;
-    const serviceCharge = (net * Number(serviceRate || 0)) / 100;
+    const chargesService = !serviceDineInOnly || state.orderType === 'dine_in';
+    const serviceCharge = chargesService ? (net * Number(serviceRate || 0)) / 100 : 0;
     const tax = ((net + serviceCharge) * Number(taxRate || 0)) / 100;
     return {
       subtotal,
@@ -106,7 +110,7 @@ export function useCart(taxRate, serviceRate) {
       total: net + serviceCharge + tax,
       itemCount: state.items.reduce((sum, i) => sum + i.qty, 0),
     };
-  }, [state.items, state.discountType, state.discountValue, state.coupon, taxRate, serviceRate]);
+  }, [state.items, state.orderType, state.discountType, state.discountValue, state.coupon, taxRate, serviceRate, serviceDineInOnly]);
 
   const addItem = useCallback(
     (product, { variant = null, addons = [], qty = 1, notes = '' } = {}) =>

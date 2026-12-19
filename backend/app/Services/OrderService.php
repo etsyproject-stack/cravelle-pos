@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\DiscountType;
 use App\Enums\OrderStatus;
+use App\Enums\OrderType;
 use App\Enums\PaymentStatus;
 use App\Models\Coupon;
 use App\Models\Order;
@@ -55,8 +56,13 @@ class OrderService
 
             // Service charge is the shop's own revenue and is itself taxable,
             // so it lands on the discounted subtotal and tax is charged on the
-            // sum of the two.
+            // sum of the two. It pays for table service, so by default a
+            // takeaway or delivery order is not charged it — tax still is.
             $serviceRate = (float) $this->settings->get('service_charge_rate', '0');
+            if ($this->settings->get('service_charge_dine_in_only', '1') === '1'
+                && $data['order_type'] !== OrderType::DineIn->value) {
+                $serviceRate = 0.0;
+            }
             $taxRate = (float) $this->settings->get('tax_rate', '0');
 
             $net = $subtotal - $discount;
